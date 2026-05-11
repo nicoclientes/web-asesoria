@@ -1,0 +1,423 @@
+import React, { useState } from 'react';
+import { 
+  CheckCircle, 
+  Clock, 
+  Calendar, 
+  Mail, 
+  FileText, 
+  Headphones, 
+  ArrowRight, 
+  ShieldCheck, 
+  TrendingUp,
+  Zap,
+  Menu,
+  X
+} from 'lucide-react';
+
+export default function App() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [formStatus, setFormStatus] = useState('idle'); // idle, submitting, success
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setFormStatus('submitting');
+    // Simulate API call
+    setTimeout(() => {
+      setFormStatus('success');
+      e.target.reset();
+      setTimeout(() => setFormStatus('idle'), 5000);
+    }, 1500);
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-800">
+      
+      {/* HEADER / NAVIGATION */}
+      <header className="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
+            {/* Logo */}
+            <div className="flex-shrink-0 flex items-center gap-2">
+              <div className="bg-blue-800 text-white p-2 rounded font-bold text-xl tracking-wider">
+                RN
+              </div>
+              <div className="flex flex-col">
+                <span className="font-bold text-lg leading-none text-slate-900">ASISTENCIA</span>
+                <span className="text-xs text-slate-500 tracking-widest font-medium">INTEGRAL VIRTUAL</span>
+              </div>
+            </div>
+
+            {/* Desktop Nav */}
+            <nav className="hidden md:flex space-x-8">
+              <a href="#servicios" className="text-slate-600 hover:text-blue-700 font-medium transition-colors">Servicios</a>
+              <a href="#beneficios" className="text-slate-600 hover:text-blue-700 font-medium transition-colors">Beneficios</a>
+              <a href="#nosotros" className="text-slate-600 hover:text-blue-700 font-medium transition-colors">Por qué RN</a>
+            </nav>
+
+            {/* CTA Button */}
+            <div className="hidden md:flex">
+              <a href="#contacto" className="bg-blue-700 hover:bg-blue-800 text-white px-6 py-2.5 rounded-md font-medium transition-colors shadow-sm">
+                Delega hoy
+              </a>
+            </div>
+
+            {/* Mobile menu button */}
+            <div className="md:hidden flex items-center">
+              <button 
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="text-slate-600 hover:text-slate-900 focus:outline-none"
+              >
+                {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Nav */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+            <a href="#servicios" onClick={() => setIsMenuOpen(false)} className="block px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-md">Servicios</a>
+            <a href="#beneficios" onClick={() => setIsMenuOpen(false)} className="block px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-md">Beneficios</a>
+            <a href="#nosotros" onClick={() => setIsMenuOpen(false)} className="block px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-md">Por qué RN</a>
+            <a href="#contacto" onClick={() => setIsMenuOpen(false)} className="block w-full text-center mt-4 bg-blue-700 text-white px-4 py-2 rounded-md font-medium">
+              Delega hoy
+            </a>
+          </div>
+        )}
+      </header>
+
+      {/* BRAND SYNERGY BANNER */}
+      <div className="bg-slate-900 text-slate-300 py-2 text-center text-sm">
+        <span className="font-medium text-white">¿Buscas asesoría fiscal o contable?</span> Descubre nuestra marca principal:{' '}
+        <a href="#" className="text-blue-400 hover:text-blue-300 underline font-medium">RN Asesoría Integral Virtual</a>
+      </div>
+
+      {/* HERO SECTION */}
+      <section className="relative bg-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24 md:pt-24 md:pb-32 flex flex-col md:flex-row items-center gap-12">
+          <div className="md:w-1/2 flex flex-col items-start text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-sm font-semibold mb-6">
+              <span className="flex h-2 w-2 rounded-full bg-blue-600"></span>
+              Tu equipo de soporte en remoto
+            </div>
+            <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight mb-6">
+              Recupera tu tiempo. <br />
+              <span className="text-blue-700">Nosotros nos ocupamos del resto.</span>
+            </h1>
+            <p className="text-lg text-slate-600 mb-8 max-w-lg leading-relaxed">
+              Delega tus tareas administrativas, gestión de correos y atención al cliente en profesionales de confianza. Céntrate en hacer crecer tu negocio mientras RN gestiona tu día a día operativo.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+              <a href="#contacto" className="bg-blue-700 hover:bg-blue-800 text-white px-8 py-3.5 rounded-lg font-medium text-center transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                Solicitar presupuesto <ArrowRight size={18} />
+              </a>
+              <a href="#servicios" className="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 px-8 py-3.5 rounded-lg font-medium text-center transition-colors">
+                Ver servicios
+              </a>
+            </div>
+          </div>
+          <div className="md:w-1/2 relative">
+            <div className="absolute inset-0 bg-blue-100 rounded-3xl transform rotate-3 scale-105 z-0"></div>
+            <img 
+              src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+              alt="Asistente virtual profesional trabajando en un portátil" 
+              className="relative z-10 rounded-3xl shadow-xl w-full object-cover h-[400px] md:h-[500px]"
+            />
+            
+            {/* Floating badge */}
+            <div className="absolute bottom-6 -left-6 z-20 bg-white p-4 rounded-xl shadow-lg border border-slate-100 flex items-center gap-4">
+              <div className="bg-green-100 text-green-600 p-3 rounded-full">
+                <Clock size={24} />
+              </div>
+              <div>
+                <p className="text-sm text-slate-500 font-medium">Tiempo ahorrado</p>
+                <p className="text-xl font-bold text-slate-900">+15h/semana</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES SECTION */}
+      <section id="servicios" className="py-20 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl font-bold text-slate-900 mb-4">¿En qué podemos ayudarte?</h2>
+            <p className="text-lg text-slate-600">
+              Ofrecemos un catálogo integral de servicios de soporte administrativo diseñados para aligerar tu carga de trabajo diaria.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Service 1 */}
+            <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+              <div className="bg-blue-50 w-14 h-14 rounded-xl flex items-center justify-center text-blue-700 mb-6">
+                <Mail size={28} />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 mb-3">Gestión de Correo</h3>
+              <p className="text-slate-600 mb-4">
+                Filtramos, organizamos y respondemos tus correos electrónicos para mantener una bandeja de entrada a cero y no perder ninguna oportunidad.
+              </p>
+            </div>
+
+            {/* Service 2 */}
+            <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+              <div className="bg-blue-50 w-14 h-14 rounded-xl flex items-center justify-center text-blue-700 mb-6">
+                <Calendar size={28} />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 mb-3">Organización de Agenda</h3>
+              <p className="text-slate-600 mb-4">
+                Programación de reuniones, recordatorios de citas, coordinación de eventos y optimización de tus horarios para máxima productividad.
+              </p>
+            </div>
+
+            {/* Service 3 */}
+            <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+              <div className="bg-blue-50 w-14 h-14 rounded-xl flex items-center justify-center text-blue-700 mb-6">
+                <FileText size={28} />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 mb-3">Soporte Administrativo</h3>
+              <p className="text-slate-600 mb-4">
+                Elaboración de presupuestos, gestión documental, mecanografía, digitalización de archivos y control de bases de datos.
+              </p>
+            </div>
+
+            {/* Service 4 */}
+            <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+              <div className="bg-blue-50 w-14 h-14 rounded-xl flex items-center justify-center text-blue-700 mb-6">
+                <Headphones size={28} />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 mb-3">Atención al Cliente</h3>
+              <p className="text-slate-600 mb-4">
+                Respuesta a consultas, soporte de primer nivel para tus clientes, gestión de reclamaciones y seguimiento de satisfacción.
+              </p>
+            </div>
+
+            {/* Service 5 */}
+            <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+              <div className="bg-blue-50 w-14 h-14 rounded-xl flex items-center justify-center text-blue-700 mb-6">
+                <CheckCircle size={28} />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 mb-3">Control de Facturación</h3>
+              <p className="text-slate-600 mb-4">
+                Emisión de facturas, seguimiento de cobros y pagos, organización de recibos para tu contabilidad. 
+                <em className="block mt-2 text-sm text-blue-700 font-medium">*Conexión directa con RN Asesoría</em>
+              </p>
+            </div>
+
+            {/* Service 6 */}
+            <div className="bg-slate-900 p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-center items-center text-center">
+              <h3 className="text-xl font-bold text-white mb-3">¿Necesitas algo específico?</h3>
+              <p className="text-slate-300 mb-6">
+                Nos adaptamos a los procesos de tu empresa. Cuéntanos qué necesitas delegar.
+              </p>
+              <a href="#contacto" className="bg-white text-slate-900 hover:bg-slate-100 px-6 py-2.5 rounded-lg font-medium transition-colors w-full">
+                Consultar a medida
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHY US / BENEFITS SECTION */}
+      <section id="beneficios" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row items-center gap-16">
+            
+            <div className="lg:w-1/2">
+              <h2 className="text-3xl font-bold text-slate-900 mb-6">
+                ¿Por qué elegir un Asistente Virtual en lugar de contratar personal?
+              </h2>
+              <p className="text-lg text-slate-600 mb-8">
+                Incorporar asistencia virtual a tu negocio es una decisión estratégica que aporta flexibilidad inmediata sin los costes fijos asociados a las contrataciones tradicionales.
+              </p>
+
+              <div className="space-y-6">
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0 mt-1">
+                    <ShieldCheck className="text-green-500" size={24} />
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-bold text-slate-900">Ahorro económico drástico</h4>
+                    <p className="text-slate-600">Sin costes de Seguridad Social, finiquitos, vacaciones pagadas, equipamiento o espacio de oficina. Pagas solo por el tiempo u objetivos acordados.</p>
+                  </div>
+                </div>
+                
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0 mt-1">
+                    <TrendingUp className="text-green-500" size={24} />
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-bold text-slate-900">Escalabilidad inmediata</h4>
+                    <p className="text-slate-600">Aumenta o reduce las horas de soporte según los picos de trabajo de tu negocio sin complicaciones burocráticas.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0 mt-1">
+                    <Zap className="text-green-500" size={24} />
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-bold text-slate-900">Profesionalidad garantizada</h4>
+                    <p className="text-slate-600">Delegas en profesionales con experiencia, equipados con sus propias herramientas y listos para aportar valor desde el primer minuto.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Trust Box / Brand Connection */}
+            <div id="nosotros" className="lg:w-1/2 w-full">
+              <div className="bg-blue-50 border border-blue-100 rounded-2xl p-8 lg:p-10 relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-16 bg-blue-100 rounded-bl-full opacity-50"></div>
+                
+                <div className="relative z-10">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="bg-blue-800 text-white p-1.5 rounded font-bold text-sm tracking-wider">
+                      RN
+                    </div>
+                    <span className="font-bold text-slate-900">El Sello de Confianza</span>
+                  </div>
+                  
+                  <h3 className="text-2xl font-bold text-slate-900 mb-4">
+                    Más que asistencia, somos tu ecosistema empresarial
+                  </h3>
+                  
+                  <p className="text-slate-700 mb-6">
+                    <strong>RN - Asistencia Integral Virtual</strong> nace de la experiencia de nuestra empresa matriz, <em>RN - Asesoría Integral Virtual</em>. 
+                  </p>
+                  <p className="text-slate-700 mb-6">
+                    Llevamos años gestionando la contabilidad, fiscalidad y el área laboral de multitud de empresas. Nos dimos cuenta de que nuestros clientes también necesitaban ayuda en su día a día operativo. 
+                  </p>
+                  
+                  <div className="bg-white p-5 rounded-xl border border-blue-100 shadow-sm">
+                    <p className="text-sm text-slate-600 italic">
+                      "Si ya nos confías los números y la legalidad de tu empresa, puedes tener la tranquilidad absoluta de delegarnos tu administración diaria."
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* CALL TO ACTION / CONTACT */}
+      <section id="contacto" className="py-24 bg-slate-900 text-white relative">
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-400 via-transparent to-transparent"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">¿Hablamos sobre cómo podemos ayudarte?</h2>
+            <p className="text-slate-300 text-lg">
+              Rellena el formulario y nos pondremos en contacto contigo para evaluar tus necesidades y prepararte una propuesta a medida, sin compromiso.
+            </p>
+          </div>
+
+          <div className="max-w-2xl mx-auto bg-white rounded-2xl p-8 shadow-2xl text-slate-800">
+            {formStatus === 'success' ? (
+              <div className="text-center py-10">
+                <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-6">
+                  <CheckCircle className="text-green-600" size={32} />
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900 mb-2">¡Mensaje enviado!</h3>
+                <p className="text-slate-600">Gracias por contactar con RN. Nos comunicaremos contigo a la mayor brevedad posible.</p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label htmlFor="nombre" className="block text-sm font-medium text-slate-700 mb-1">Nombre / Empresa</label>
+                    <input required type="text" id="nombre" className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all" placeholder="Tu nombre" />
+                  </div>
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">Email</label>
+                    <input required type="email" id="email" className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all" placeholder="tu@email.com" />
+                  </div>
+                </div>
+                
+                <div>
+                  <label htmlFor="interes" className="block text-sm font-medium text-slate-700 mb-1">¿Qué áreas te interesa delegar?</label>
+                  <select id="interes" className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none bg-white">
+                    <option value="">Selecciona una opción</option>
+                    <option value="agenda">Gestión de Agenda y Correo</option>
+                    <option value="admin">Soporte Administrativo General</option>
+                    <option value="atencion">Atención al Cliente</option>
+                    <option value="facturacion">Organización de Facturación</option>
+                    <option value="varios">Varias de las anteriores / Otros</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="mensaje" className="block text-sm font-medium text-slate-700 mb-1">Cuéntanos un poco más sobre tu necesidad</label>
+                  <textarea required id="mensaje" rows="4" className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all resize-none" placeholder="Hola, necesito ayuda organizando..."></textarea>
+                </div>
+
+                <button 
+                  type="submit" 
+                  disabled={formStatus === 'submitting'}
+                  className={`w-full py-3 px-4 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-medium text-lg transition-colors flex justify-center items-center ${formStatus === 'submitting' ? 'opacity-75 cursor-not-allowed' : ''}`}
+                >
+                  {formStatus === 'submitting' ? 'Enviando...' : 'Solicitar información'}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="col-span-1 md:col-span-2">
+              <div className="flex items-center gap-2 mb-4">
+                <div className="bg-blue-800 text-white p-1.5 rounded font-bold tracking-wider text-sm">
+                  RN
+                </div>
+                <div className="flex flex-col">
+                  <span className="font-bold text-white leading-none">ASISTENCIA</span>
+                  <span className="text-[10px] tracking-widest uppercase">Integral Virtual</span>
+                </div>
+              </div>
+              <p className="text-sm max-w-sm mb-6">
+                Servicios profesionales de asistencia remota para empresas y autónomos. Tu aliado estratégico para optimizar tu tiempo.
+              </p>
+              <div className="flex space-x-4">
+                 {/* Social Icons placeholers */}
+                <a href="#" className="text-slate-400 hover:text-white transition-colors">LinkedIn</a>
+                <a href="#" className="text-slate-400 hover:text-white transition-colors">Instagram</a>
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="text-white font-semibold mb-4">Enlaces Rápidos</h4>
+              <ul className="space-y-2 text-sm">
+                <li><a href="#servicios" className="hover:text-blue-400 transition-colors">Servicios</a></li>
+                <li><a href="#beneficios" className="hover:text-blue-400 transition-colors">Beneficios</a></li>
+                <li><a href="#nosotros" className="hover:text-blue-400 transition-colors">Sobre Nosotros</a></li>
+                <li><a href="#contacto" className="hover:text-blue-400 transition-colors">Contacto</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-white font-semibold mb-4">Grupo RN</h4>
+              <ul className="space-y-2 text-sm">
+                <li><a href="#" className="hover:text-blue-400 transition-colors flex items-center gap-1">RN Asesoría Integral <ArrowRight size={12}/></a></li>
+                <li>Fiscal, Contable y Laboral</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+            <p>&copy; {new Date().getFullYear()} RN Asistencia Integral Virtual. Todos los derechos reservados.</p>
+            <div className="flex space-x-4 mt-4 md:mt-0">
+              <a href="#" className="hover:text-white transition-colors">Aviso Legal</a>
+              <a href="#" className="hover:text-white transition-colors">Política de Privacidad</a>
+              <a href="#" className="hover:text-white transition-colors">Política de Cookies</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
